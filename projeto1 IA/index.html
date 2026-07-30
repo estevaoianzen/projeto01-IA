@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA: O Futuro do Trabalho</title>
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --preto: #000000;
+            --preto-card: #0a0a0a;
+            --azul-claro: #60a5fa;
+            --azul-vibrante: #2563eb;
+            --branco: #ffffff;
+            --cinza: #9ca3af;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: var(--preto);
+            color: var(--branco);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animações */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Layout Geral */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            padding: 20px 5%;
+            border-bottom: 1px solid #1e293b;
+            text-align: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--azul-vibrante);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Seção Inicial: Explicação */
+        #secao-inicial {
+            text-align: center;
+            padding: 80px 0;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 30px; color: var(--branco); }
+        h1 span { color: var(--azul-claro); }
+
+        .intro-text {
+            font-size: 1.2rem;
+            color: var(--cinza);
+            max-width: 800px;
+            margin: 0 auto 40px;
+            text-align: justify;
+        }
+
+        .btn {
+            background-color: var(--azul-vibrante);
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background-color: var(--azul-claro);
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+            transform: scale(1.05);
+        }
+
+        /* Seção de Trabalhos (Escondida por padrão) */
+        #secao-trabalhos {
+            display: none;
+            padding: 60px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: var(--preto-card);
+            border: 1px solid #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--azul-claro);
+            background: #111;
+        }
+
+        .card h3 { color: var(--azul-claro); margin-bottom: 10px; }
+
+        /* Documento Extenso (Modal/Detalhe) */
+        #documento-extenso {
+            display: none;
+            padding: 60px 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .doc-header {
+            border-left: 5px solid var(--azul-vibrante);
+            padding-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        .doc-content {
+            font-size: 1.1rem;
+            color: var(--cinza);
+            background: #050505;
+            padding: 40px;
+            border-radius: 10px;
+            border: 1px solid #111;
+        }
+
+        .back-btn {
+            background: transparent;
+            color: var(--azul-claro);
+            border: 1px solid var(--azul-claro);
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover { background: var(--azul-claro); color: black; }
+
+        footer { text-align: center; padding: 40px; color: #333; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">Mundo<span>IA</span></div>
+    </header>
+
+    <div class="container">
+        
+        <section id="secao-inicial">
+            <h1>O que é <span>IA?</span></h1>
+            <div class="intro-text">
+                <p>A Inteligência Artificial (IA) é um campo da ciência da computação que se dedica a criar sistemas capazes de realizar tarefas que, normalmente, exigiriam inteligência humana. Isso inclui desde o reconhecimento de fala e imagens até a tomada de decisões complexas e a resolução de problemas lógicos.</p>
+                <br>
+                <p><strong>Sua Importância:</strong> Atualmente, a IA é o motor da Quarta Revolução Industrial. Ela permite automatizar processos repetitivos, analisar volumes gigantescos de dados em segundos e criar soluções personalizadas na medicina, finanças e educação. No mercado de trabalho, a IA não veio apenas para substituir funções, mas para criar categorias de empregos totalmente novas que exigem criatividade e pensamento estratégico.</p>
+            </div>
+            <button class="btn" onclick="mostrarTrabalhos()">Ver Carreiras em IA</button>
+        </section>
+
+        <section id="secao-trabalhos">
+            <button class="back-btn" onclick="voltarParaInicio()">← Voltar</button>
+            <h2 style="margin-bottom: 30px; font-size: 2rem;">Carreiras Disponíveis</h2>
+            <div class="grid">
+                <div class="card" onclick="abrirDocumento('ml')">
+                    <h3>Engenheiro de Machine Learning</h3>
+                    <p>Clique para ler o documento completo...</p>
+                </div>
+                <div class="card" onclick="abrirDocumento('prompt')">
+                    <h3>Engenheiro de Prompt</h3>
+                    <p>Clique para ler o documento completo...</p>
+                </div>
+                <div class="card" onclick="abrirDocumento('etica')">
+                    <h3>Especialista em Ética de IA</h3>
+                    <p>Clique para ler o documento completo...</p>
+                </div>
+                <div class="card" onclick="abrirDocumento('dados')">
+                    <h3>Cientista de Dados</h3>
+                    <p>Clique para ler o documento completo...</p>
+                </div>
+                <div class="card" onclick="abrirDocumento('visao')">
+                    <h3>Especialista em Visão Computacional</h3>
+                    <p>Clique para ler o documento completo...</p>
+                </div>
+                <div class="card" onclick="abrirDocumento('nlp')">
+                    <h3>Engenheiro de Processamento de Linguagem Natural</h3>
+                    <p>Clique para ler o documento completo...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="documento-extenso">
+            <button class="back-btn" onclick="voltarParaTrabalhos()">← Voltar para a lista</button>
+            <div id="conteudo-doc" class="doc-content">
+            </div>
+        </section>
+
+    </div>
+
+    <footer>&copy; 2026 Conhecimento IA - Educação e Tecnologia</footer>
+
+    <script>
+        // Banco de dados dos "Documentos Extensos"
+        const documentos = {
+            'ml': `
+                <div class="doc-header">
+                    <h1>Engenheiro de Machine Learning (ML)</h1>
+                    <p>Documento Técnico v1.0</p>
+                </div>
+                <p><strong>Descrição Geral:</strong> O Engenheiro de ML é o profissional que projeta e constrói sistemas de IA que podem aprender e fazer previsões a partir de dados.</p>
+                <br>
+                <p><strong>O que faz:</strong> Diferente de um desenvolvedor comum, ele foca em modelos estatísticos. Ele escolhe qual algoritmo é melhor para cada problema (redes neurais, árvores de decisão, etc) e "treina" a máquina até que ela atinja uma precisão aceitável.</p>
+                <br>
+                <p><strong>Requisitos:</strong> Matemática avançada (álgebra linear e cálculo), domínio de Python ou R, e conhecimento profundo em bibliotecas como TensorFlow ou PyTorch. É uma das profissões mais bem pagas da tecnologia atualmente.</p>
+            `,
+            'prompt': `
+                <div class="doc-header">
+                    <h1>Engenheiro de Prompt</h1>
+                    <p>Documento Estratégico v1.0</p>
+                </div>
+                <p><strong>Descrição Geral:</strong> Esta é uma das profissões mais novas no mercado, surgida com o boom das IAs Generativas como o ChatGPT e Midjourney.</p>
+                <br>
+                <p><strong>O que faz:</strong> O Engenheiro de Prompt é um "mestre da comunicação" com a máquina. Ele entende as nuances linguísticas para formular instruções que extraiam o máximo de qualidade da IA. Ele testa variações, analisa as saídas e cria bibliotecas de prompts para empresas automatizarem seus fluxos.</p>
+                <br>
+                <p><strong>Requisitos:</strong> Excelente escrita, lógica de programação, compreensão de como os modelos de linguagem (LLMs) funcionam e muita capacidade de experimentação.</p>
+            `,
+            'etica': `
+                <div class="doc-header">
+                    <h1>Especialista em Ética de IA</h1>
+                    <p>Documento de Governança v1.0</p>
+                </div>
+                <p><strong>Descrição Geral:</strong> Um papel crítico para garantir que a IA beneficie a sociedade sem causar danos.</p>
+                <br>
+                <p><strong>O que faz:</strong> Ele audita algoritmos para verificar se há "vieses" (preconceitos ocultos nos dados). Ele garante que as decisões tomadas pela IA sejam transparentes, explicáveis e sigam as leis de proteção de dados (como a LGPD).</p>
+                <br>
+                <p><strong>Requisitos:</strong> Conhecimento em filosofia, direito digital, sociologia e uma base sólida em como os dados são processados tecnicamente.</p>
+            `,
+            'dados': `
+                <div class="doc-header">
+                    <h1>Cientista de Dados (Data Scientist)</h1>
+                    <p>Documento Analítico v1.0</p>
+                </div>
+                <p><strong>Descrição Geral:</strong> Profissional responsável por transformar volumes colossais de dados brutos em insights valiosos para a tomada de decisões estratégicas.</p>
+                <br>
+                <p><strong>O que faz:</strong> Ele coleta, limpa e explora dados, além de construir modelos preditivos e estatísticos para identificar padrões, prever tendências do mercado e otimizar processos de negócios.</p>
+                <br>
+                <p><strong>Requisitos:</strong> Forte base em estatística, habilidades com SQL, Python/R, além de capacidade de traduzir números complexos para diretores e gestores da empresa.</p>
+            `,
+            'visao': `
+                <div class="doc-header">
+                    <h1>Especialista em Visão Computacional</h1>
+                    <p>Documento Técnico v1.0</p>
+                </div>
+                <p><strong>Descrição Geral:</strong> Especialista focado em ensinar máquinas a "enxergar" e interpretar o mundo visual da mesma forma que os humanos fazem.</p>
+                <br>
+                <p><strong>O que faz:</strong> Desenvolve algoritmos para reconhecimento facial, diagnóstico médico por imagem, navegação de carros autônomos e sistemas de vigilância inteligente.</p>
+                <br>
+                <p><strong>Requisitos:</strong> Domínio da biblioteca OpenCV, frameworks de Deep Learning (como PyTorch) e sólidos conhecimentos em processamento digital de imagens.</p>
+            `,
+            'nlp': `
+                <div class="doc-header">
+                    <h1>Engenheiro de PLN (Processamento de Linguagem Natural)</h1>
+                    <p>Documento Estratégico v1.0</p>
+                </div>
+                <p><strong>Descrição Geral:</strong> Focado em fazer os computadores entenderem, interpretarem e gerarem a linguagem humana de maneira natural.</p>
+                <br>
+                <p><strong>O que faz:</strong> Cria tradutores automáticos, assistentes virtuais de voz, analisadores de sentimento de redes sociais e sistemas de síntese de fala.</p>
+                <br>
+                <p><strong>Requisitos:</strong> Linguística computacional, experiência em modelos de aprendizado profundo (transformers) e bibliotecas de NLP como NLTK, spaCy e Hugging Face.</p>
+            `
+        };
+
+        // Funções de Navegação
+        function mostrarTrabalhos() {
+            document.getElementById('secao-inicial').style.display = 'none';
+            document.getElementById('secao-trabalhos').style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function voltarParaInicio() {
+            document.getElementById('secao-trabalhos').style.display = 'none';
+            document.getElementById('secao-inicial').style.display = 'block';
+        }
+
+        function abrirDocumento(id) {
+            document.getElementById('secao-trabalhos').style.display = 'none';
+            const secaoDoc = document.getElementById('documento-extenso');
+            const conteudo = document.getElementById('conteudo-doc');
+            
+            conteudo.innerHTML = documentos[id];
+            secaoDoc.style.display = 'block';
+            window.scrollTo(0,0);
+        }
+
+        function voltarParaTrabalhos() {
+            document.getElementById('documento-extenso').style.display = 'none';
+            document.getElementById('secao-trabalhos').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
